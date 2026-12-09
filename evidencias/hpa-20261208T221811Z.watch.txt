@@ -1,0 +1,13 @@
+22:18:18 EVENT      NAME               REFERENCE                 TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+22:18:18 ADDED      get-products-hpa   Deployment/get-products   cpu: 1%/70%   2         5         2          37m
+22:18:36 MODIFIED   get-products-hpa   Deployment/get-products   cpu: 18%/70%   2         5         2          38m
+22:18:51 MODIFIED   get-products-hpa   Deployment/get-products   cpu: 248%/70%   2         5         2          38m
+22:19:06 MODIFIED   get-products-hpa   Deployment/get-products   cpu: 244%/70%   2         5         5          38m
+22:19:36 MODIFIED   get-products-hpa   Deployment/get-products   cpu: 190%/70%   2         5         5          39m
+22:19:51 MODIFIED   get-products-hpa   Deployment/get-products   cpu: 161%/70%   2         5         5          39m
+22:20:06 MODIFIED   get-products-hpa   Deployment/get-products   cpu: 136%/70%   2         5         5          39m
+22:20:21 MODIFIED   get-products-hpa   Deployment/get-products   cpu: 66%/70%    2         5         5          39m
+22:20:36 MODIFIED   get-products-hpa   Deployment/get-products   cpu: 16%/70%    2         5         5          40m
+22:20:51 MODIFIED   get-products-hpa   Deployment/get-products   cpu: 1%/70%     2         5         5          40m
+22:21:21 MODIFIED   get-products-hpa   Deployment/get-products   cpu: 1%/70%     2         5         5          40m
+22:21:36 MODIFIED   get-products-hpa   Deployment/get-products   cpu: 1%/70%     2         5         2          41m

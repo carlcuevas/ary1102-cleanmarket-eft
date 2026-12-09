@@ -1,0 +1,21 @@
+# 2026-12-08 22:18:00 UTC | bash -c aws s3api get-bucket-website --bucket cleanmarket-frontend-925474618693; aws s3 ls s3://cleanmarket-frontend-925474618693 --recursive; aws s3api get-public-access-block --bucket cleanmarket-frontend-925474618693
+{
+    "IndexDocument": {
+        "Suffix": "index.html"
+    },
+    "ErrorDocument": {
+        "Key": "index.html"
+    }
+}
+2026-12-08 21:48:24       2399 css/styles.css
+2026-12-08 21:48:24       3687 index.html
+2026-12-08 21:48:24       6297 js/app.js
+2026-12-08 21:48:24        128 js/config.js
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": false,
+        "RestrictPublicBuckets": false
+    }
+}

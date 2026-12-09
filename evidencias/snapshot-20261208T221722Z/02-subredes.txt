@@ -1,0 +1,13 @@
+# 2026-12-08 22:17:23 UTC | aws ec2 describe-subnets --filters Name=vpc-id,Values=vpc-0cf7a43201aa7df08 --query sort_by(Subnets,&CidrBlock)[].{Nombre:Tags[?Key==`Name`]|[0].Value,ID:SubnetId,CIDR:CidrBlock,AZ:AvailabilityZone,IPsLibres:AvailableIpAddressCount} --output table
+-------------------------------------------------------------------------------------------------
+|                                        DescribeSubnets                                        |
++------------+-----------------+----------------------------+------------+----------------------+
+|     AZ     |      CIDR       |            ID              | IPsLibres  |       Nombre         |
++------------+-----------------+----------------------------+------------+----------------------+
+|  us-east-1a|  10.36.0.0/25   |  subnet-06435a811127bd291  |  121       |  cleanmarket-pub-a   |
+|  us-east-1b|  10.36.0.128/25 |  subnet-031638107d69f3553  |  122       |  cleanmarket-pub-b   |
+|  us-east-1a|  10.36.1.0/25   |  subnet-033fb7f308473acad  |  103       |  cleanmarket-app-a   |
+|  us-east-1b|  10.36.1.128/25 |  subnet-097443a7b529886da  |  103       |  cleanmarket-app-b   |
+|  us-east-1a|  10.36.2.0/25   |  subnet-0f22748a6b9fc3943  |  122       |  cleanmarket-data-a  |
+|  us-east-1b|  10.36.2.128/25 |  subnet-0136bc61a027b87c9  |  122       |  cleanmarket-data-b  |
++------------+-----------------+----------------------------+------------+----------------------+

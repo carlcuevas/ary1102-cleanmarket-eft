@@ -1,0 +1,8 @@
+state.env
+.secrets.env
+*.zip
+node_modules/
+build/
+logs/
+up.log
+.lab-private/

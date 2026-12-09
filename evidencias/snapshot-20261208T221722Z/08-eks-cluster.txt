@@ -1,0 +1,17 @@
+# 2026-12-08 22:17:32 UTC | aws eks describe-cluster --name cleanmarket-eks --query cluster.{Nombre:name,Version:version,Estado:status,Subredes:resourcesVpcConfig.subnetIds,EndpointPublico:resourcesVpcConfig.endpointPublicAccess,EndpointPrivado:resourcesVpcConfig.endpointPrivateAccess,Logs:logging.clusterLogging[0].types} --output json
+{
+    "Nombre": "cleanmarket-eks",
+    "Version": "1.35",
+    "Estado": "ACTIVE",
+    "Subredes": [
+        "subnet-033fb7f308473acad",
+        "subnet-097443a7b529886da"
+    ],
+    "EndpointPublico": true,
+    "EndpointPrivado": true,
+    "Logs": [
+        "api",
+        "audit",
+        "authenticator"
+    ]
+}

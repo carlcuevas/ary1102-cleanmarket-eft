@@ -1,0 +1,78 @@
+# 2026-12-08 22:17:28 UTC | aws ec2 describe-security-groups --group-ids sg-0d59553c25ee9e43c sg-07bb9fbe841d3f14e sg-0f5b03d4df591cb17 sg-07aceb0ae4b2aebcf sg-05c7fc1c6e85a8d1d --query SecurityGroups[].{SG:GroupName,ID:GroupId,Entrada:IpPermissions[].{Proto:IpProtocol,Desde:FromPort,Hasta:ToPort,CIDR:IpRanges[].CidrIp,SGorigen:UserIdGroupPairs[].GroupId}} --output json
+[
+    {
+        "SG": "cleanmarket-sg-alb",
+        "ID": "sg-0d59553c25ee9e43c",
+        "Entrada": [
+            {
+                "Proto": "tcp",
+                "Desde": 80,
+                "Hasta": 80,
+                "CIDR": [
+                    "0.0.0.0/0"
+                ],
+                "SGorigen": []
+            }
+        ]
+    },
+    {
+        "SG": "cleanmarket-sg-lambda",
+        "ID": "sg-0f5b03d4df591cb17",
+        "Entrada": []
+    },
+    {
+        "SG": "cleanmarket-sg-rds",
+        "ID": "sg-07aceb0ae4b2aebcf",
+        "Entrada": [
+            {
+                "Proto": "tcp",
+                "Desde": 3306,
+                "Hasta": 3306,
+                "CIDR": [],
+                "SGorigen": [
+                    "sg-07bb9fbe841d3f14e",
+                    "sg-0f5b03d4df591cb17"
+                ]
+            }
+        ]
+    },
+    {
+        "SG": "eks-cluster-sg-cleanmarket-eks-1245135493",
+        "ID": "sg-05c7fc1c6e85a8d1d",
+        "Entrada": [
+            {
+                "Proto": "-1",
+                "Desde": null,
+                "Hasta": null,
+                "CIDR": [],
+                "SGorigen": [
+                    "sg-05c7fc1c6e85a8d1d"
+                ]
+            }
+        ]
+    },
+    {
+        "SG": "cleanmarket-sg-eks",
+        "ID": "sg-07bb9fbe841d3f14e",
+        "Entrada": [
+            {
+                "Proto": "-1",
+                "Desde": null,
+                "Hasta": null,
+                "CIDR": [],
+                "SGorigen": [
+                    "sg-07bb9fbe841d3f14e"
+                ]
+            },
+            {
+                "Proto": "tcp",
+                "Desde": 3001,
+                "Hasta": 3004,
+                "CIDR": [],
+                "SGorigen": [
+                    "sg-0d59553c25ee9e43c"
+                ]
+            }
+        ]
+    }
+]

@@ -1,0 +1,28 @@
+# 2026-12-08 22:17:25 UTC | bash -c aws ec2 describe-internet-gateways --internet-gateway-ids igw-0d6b372c695a9e0ae --query 'InternetGateways[0].{IGW:InternetGatewayId,VPC:Attachments[0].VpcId,Estado:Attachments[0].State}' --output table; aws ec2 describe-nat-gateways --nat-gateway-ids nat-0a79efdc24a00275d --query 'NatGateways[0].{NAT:NatGatewayId,Subred:SubnetId,IPpublica:NatGatewayAddresses[0].PublicIp,Estado:State}' --output table; aws ec2 describe-vpc-endpoints --vpc-endpoint-ids vpce-091053184f5d69ce9 --query 'VpcEndpoints[0].{Endpoint:VpcEndpointId,Tipo:VpcEndpointType,Servicio:ServiceName,Tablas:RouteTableIds,Estado:State}' --output table
+-----------------------------------------------------------------
+|                   DescribeInternetGateways                    |
++-----------+-------------------------+-------------------------+
+|  Estado   |           IGW           |           VPC           |
++-----------+-------------------------+-------------------------+
+|  available|  igw-0d6b372c695a9e0ae  |  vpc-0cf7a43201aa7df08  |
++-----------+-------------------------+-------------------------+
+-------------------------------------------
+|           DescribeNatGateways           |
++------------+----------------------------+
+|  Estado    |  available                 |
+|  IPpublica |  52.4.117.32               |
+|  NAT       |  nat-0a79efdc24a00275d     |
+|  Subred    |  subnet-06435a811127bd291  |
++------------+----------------------------+
+--------------------------------------------------
+|              DescribeVpcEndpoints              |
++----------+-------------------------------------+
+|  Endpoint|  vpce-091053184f5d69ce9             |
+|  Estado  |  available                          |
+|  Servicio|  com.amazonaws.us-east-1.dynamodb   |
+|  Tipo    |  Gateway                            |
++----------+-------------------------------------+
+||                    Tablas                    ||
+|+----------------------------------------------+|
+||  rtb-0e9e91d506f0c49d2                       ||
+|+----------------------------------------------+|

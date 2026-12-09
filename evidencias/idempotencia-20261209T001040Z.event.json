@@ -1,0 +1,16 @@
+{
+  "orderId": "ORD-897a888c-b03c-4be8-a55e-e6b857c8ab41",
+  "userId": "idempotency-317013982adf",
+  "total": 3990,
+  "items": [
+    {
+      "nombre": "Limpiador pisos aroma lavanda 2L",
+      "version": "747c0fee-4bae-4212-9295-71c4a116033b",
+      "expiresAt": 1796854934,
+      "userId": "idempotency-317013982adf",
+      "cantidad": 1,
+      "precio": 3990,
+      "productId": "PRODUCT#5"
+    }
+  ]
+}

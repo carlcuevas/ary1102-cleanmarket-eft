@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "orderId": "ORD-897a888c-b03c-4be8-a55e-e6b857c8ab41",
+  "messageId": "6b9c57e7-e67a-49c8-977a-38c47bd4c5d4",
+  "rows_before": 1,
+  "rows_after": 1,
+  "total": "3990.00",
+  "processor_log_matches": 1,
+  "event_file": "idempotencia-20261208T222214Z.event.json",
+  "elapsed_seconds": 14.86
+}

@@ -1,0 +1,17 @@
+# 2026-12-08 22:17:30 UTC | aws rds describe-db-instances --db-instance-identifier cleanmarket-rds --query DBInstances[0].{ID:DBInstanceIdentifier,Clase:DBInstanceClass,Motor:EngineVersion,MultiAZ:MultiAZ,AZprimaria:AvailabilityZone,AZstandby:SecondaryAvailabilityZone,Publica:PubliclyAccessible,Cifrada:StorageEncrypted,KMS:KmsKeyId,SubnetGroup:DBSubnetGroup.DBSubnetGroupName,SG:VpcSecurityGroups[0].VpcSecurityGroupId,Backups:BackupRetentionPeriod} --output table
+------------------------------------------------------------------------------------------------
+|                                      DescribeDBInstances                                     |
++-------------+--------------------------------------------------------------------------------+
+|  AZprimaria |  us-east-1b                                                                    |
+|  AZstandby  |  us-east-1a                                                                    |
+|  Backups    |  7                                                                             |
+|  Cifrada    |  True                                                                          |
+|  Clase      |  db.t3.micro                                                                   |
+|  ID         |  cleanmarket-rds                                                               |
+|  KMS        |  arn:aws:kms:us-east-1:925474618693:key/fbc5902a-f0bc-4ae4-a59b-b803bd483cbb   |
+|  Motor      |  8.0.46-rds.20261202                                                           |
+|  MultiAZ    |  True                                                                          |
+|  Publica    |  False                                                                         |
+|  SG         |  sg-07aceb0ae4b2aebcf                                                          |
+|  SubnetGroup|  cleanmarket-db-subnets                                                        |
++-------------+--------------------------------------------------------------------------------+

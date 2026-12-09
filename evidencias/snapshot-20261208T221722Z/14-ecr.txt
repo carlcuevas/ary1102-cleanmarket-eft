@@ -1,0 +1,33 @@
+# 2026-12-08 22:17:38 UTC | bash -c for s in get-products create-product update-product delete-product; do aws ecr describe-images --repository-name cleanmarket-$s --query 'imageDetails[].{Repo:repositoryName,Tags:join(`,`,imageTags),Subida:imagePushedAt,MB:imageSizeInBytes}' --output table; done
+------------------------------------------------
+|                DescribeImages                |
++--------+-------------------------------------+
+|  MB    |  68176482                           |
+|  Repo  |  cleanmarket-get-products           |
+|  Subida|  2026-12-08T21:39:03.130000+00:00   |
+|  Tags  |  v202612082138,latest               |
++--------+-------------------------------------+
+------------------------------------------------
+|                DescribeImages                |
++--------+-------------------------------------+
+|  MB    |  68176524                           |
+|  Repo  |  cleanmarket-create-product         |
+|  Subida|  2026-12-08T21:39:32.286000+00:00   |
+|  Tags  |  latest,v202612082138               |
++--------+-------------------------------------+
+------------------------------------------------
+|                DescribeImages                |
++--------+-------------------------------------+
+|  MB    |  68176843                           |
+|  Repo  |  cleanmarket-update-product         |
+|  Subida|  2026-12-08T21:39:53.794000+00:00   |
+|  Tags  |  v202612082138,latest               |
++--------+-------------------------------------+
+------------------------------------------------
+|                DescribeImages                |
++--------+-------------------------------------+
+|  MB    |  68176683                           |
+|  Repo  |  cleanmarket-delete-product         |
+|  Subida|  2026-12-08T21:40:17.521000+00:00   |
+|  Tags  |  latest,v202612082138               |
++--------+-------------------------------------+

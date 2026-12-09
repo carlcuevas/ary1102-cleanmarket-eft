@@ -1,0 +1,87 @@
+Verificacion EFT CleanMarket - 2026-12-08 22:03:01 UTC - cuenta 925474618693 - region us-east-1
+[22:03:01] IE2.3.1 Red y seguridad
+  [ok] VPC vpc-0cf7a43201aa7df08 con CIDR 10.36.0.0/22
+  [ok] 6 subredes en la VPC
+  [ok] subredes repartidas en 2 AZ
+  [ok] RT publica: 0.0.0.0/0 -> IGW
+  [ok] RT APP: 0.0.0.0/0 -> NAT
+  [ok] RT DATA sin ruta a Internet
+  [ok] NAT Gateway available
+  [ok] VPC Endpoint DynamoDB available en RT APP
+  [ok] SG-RDS: solo 3306 desde SG-EKS y SG-Lambda (sin CIDR)
+  [ok] SG-EKS: 3001-3004 desde SG-ALB
+  [ok] SG-Lambda sin reglas de entrada
+  [ok] RDS privada (PubliclyAccessible=False)
+  [ok] RDS Multi-AZ y cifrada
+  [ok] RDS en subredes DATA
+  [ok] MySQL NO responde desde Internet (endpoint privado)
+[22:03:21] IE3.3.1 Orquestacion de contenedores (EKS + ECR)
+  [ok] cluster cleanmarket-eks ACTIVE (k8s 1.35)
+  [ok] nodos Ready >= 2
+  [ok] nodos en 2 AZ
+  [ok] deployment get-products: >= 2 replicas disponibles
+  [ok] imagen de get-products desde ECR
+  [ok] ECR cleanmarket-get-products con imagen
+  [ok] deployment create-product: >= 2 replicas disponibles
+  [ok] imagen de create-product desde ECR
+  [ok] ECR cleanmarket-create-product con imagen
+  [ok] deployment update-product: >= 2 replicas disponibles
+  [ok] imagen de update-product desde ECR
+  [ok] ECR cleanmarket-update-product con imagen
+  [ok] deployment delete-product: >= 2 replicas disponibles
+  [ok] imagen de delete-product desde ECR
+  [ok] ECR cleanmarket-delete-product con imagen
+  [ok] pods de get-products en 2 AZ
+  [ok] ALB cleanmarket-alb: todos los targets healthy
+  [ok] ALB en 2 AZ (subredes publicas)
+[22:03:44] IE3.2.2 Escalabilidad, seguridad y alta disponibilidad
+  [ok] HPA get-products-hpa (2-5, CPU 70 %) con metricas
+  [ok] HPA create-product-hpa (2-5, CPU 70 %) con metricas
+  [ok] HPA update-product-hpa (2-5, CPU 70 %) con metricas
+  [ok] HPA delete-product-hpa (2-5, CPU 70 %) con metricas
+  [ok] Node Group min 2 / max 4
+  [ok] volumenes EBS de los nodos cifrados (i-0b3fb7276b4aa4017 i-0fe4a7f1ee67e1843)
+  [ok] cleanmarket-procesar-carrito concurrencia reservada 5
+  [ok] cleanmarket-crear-orden concurrencia reservada 5
+  [ok] cleanmarket-procesar-orden concurrencia reservada 5
+  [ok] trigger SQS: lote 1, max 2 consumidores, Enabled
+[22:03:54] IE4.2.1 Desacoplamiento asincrono (SQS)
+  [ok] cola: visibilidad 360 s y DLQ con maxReceiveCount 3
+  [ok] cola cifrada (SSE-SQS)
+  [ok] Process-Order dentro de la VPC (subredes APP, SG-Lambda)
+  [ok] Cart y Create-Order fuera de la VPC
+[22:03:59] IE4.3.1 Funciones, APIs y almacenamiento
+  [ok] cleanmarket-procesar-carrito Active (nodejs22.x arm64)
+  [ok] cleanmarket-crear-orden Active (nodejs22.x arm64)
+  [ok] cleanmarket-procesar-orden Active (nodejs22.x arm64)
+  [ok] DynamoDB cleanmarket-carrito con TTL (expiresAt) habilitado
+  [ok] API Gateway cleanmarket-api stage prod
+  [ok] S3 sitio estatico responde 200
+  [ok] config.js del sitio apunta al stage HTTPS
+[22:04:07] Flujo funcional (S3/API -> EKS CRUD | Lambda carrito -> orden -> SQS -> Process-Order -> RDS)
+  [ok] GET /api/products = 200 (ALB -> get-products)
+  [ok] POST /api/products = 201 (create-product)
+  [ok] PUT /api/products/7 = 200 (update-product)
+  [ok] GET /api/products/7 refleja el cambio (precio 1200)
+  [ok] DELETE /api/products/7 = 200 (delete-product)
+  [ok] DELETE repetido = 404
+  [ok] carrito: datos invalidos = 400
+  [ok] orden con carrito vacio = 400
+  [ok] carrito con 2 productos y total 17470
+  [ok] otra sesion no ve el carrito (aislamiento por userId)
+  [ok] DELETE /api/cart/2 = 200 y total 13980
+  [ok] POST /api/orders = 202 (pendiente)
+  orden: ORD-cc4990e1-4c36-4497-b8fd-16c7a0f2319a total=13980 sesion=verify-1796767447
+  [ok] orden procesada de forma asincrona en 2 s (estado=procesado)
+  [ok] carrito vaciado tras procesar
+  RDS: [{"order_id":"ORD-cc4990e1-4c36-4497-b8fd-16c7a0f2319a","total":"13980.00","estado":"procesado"}]
+  [ok] orden ORD-cc4990e1-4c36-4497-b8fd-16c7a0f2319a registrada en RDS (1 fila, total 13980, procesado)
+  [ok] DLQ vacia
+[22:04:15] Observabilidad (CloudWatch)
+  [ok] dashboard cleanmarket-eft
+  [ok] alarmas cleanmarket-* creadas (>= 6)
+  [ok] logs de Process-Order con el orderId ORD-cc4990e1-4c36-4497-b8fd-16c7a0f2319a (CloudWatch tarda 10-60 s)
+  [ok] Container Insights (add-on amazon-cloudwatch-observability)
+
+Registro: evidencias/verify-20261208T220301Z.log
+TODO OK (0 advertencias)

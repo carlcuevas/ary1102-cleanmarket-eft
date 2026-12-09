@@ -1,0 +1,120 @@
+{
+  "userId": "et-test-3ada80595d2a",
+  "checks": [
+    {
+      "method": "GET",
+      "route": "/api/products",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/products",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "route": "/api/products/8",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/products/8",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/products",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "route": "/api/cart",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/cart?userId=et-test-3ada80595d2a",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/cart?userId=et-test-3ada80595d2a-other",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/cart/9?userId=et-test-3ada80595d2a",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/cart?userId=et-test-3ada80595d2a",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/orders",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "route": "/api/orders/ORD-f9497504-e079-4a0d-90f1-b43f8fcdb24b?userId=et-test-3ada80595d2a",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/orders/ORD-f9497504-e079-4a0d-90f1-b43f8fcdb24b?userId=et-test-3ada80595d2a",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/cart?userId=et-test-3ada80595d2a",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/orders/ORD-f9497504-e079-4a0d-90f1-b43f8fcdb24b?userId=et-test-3ada80595d2a-other",
+      "status": 404
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/products/8",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/products/9",
+      "status": 200
+    }
+  ],
+  "api": "https://a919guhcib.execute-api.us-east-1.amazonaws.com/prod",
+  "orderId": "ORD-f9497504-e079-4a0d-90f1-b43f8fcdb24b",
+  "cartSnapshot": [
+    {
+      "nombre": "Prueba ET et-test-3ada80595d2a",
+      "version": "545791a0-6c6b-4f96-884f-b28de671e2c8",
+      "expiresAt": 1796854685,
+      "userId": "et-test-3ada80595d2a",
+      "precio": 2990,
+      "cantidad": 2,
+      "productId": "8"
+    }
+  ],
+  "orderTotal": 5980,
+  "success": true,
+  "rds_rows": [
+    {
+      "order_id": "ORD-f9497504-e079-4a0d-90f1-b43f8fcdb24b",
+      "user_id": "et-test-3ada80595d2a",
+      "total": "5980.00",
+      "estado": "procesado",
+      "processed_at": "2026-12-08T22:18:08.000Z"
+    }
+  ],
+  "fecha_local": "2026-12-08 22:18:11"
+}

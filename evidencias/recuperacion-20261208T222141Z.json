@@ -1,0 +1,394 @@
+{
+  "mode": "recover",
+  "target": "https://a919guhcib.execute-api.us-east-1.amazonaws.com/prod/api/products",
+  "start_utc": "2026-12-08T22:21:42.634448+00:00",
+  "samples": [
+    {
+      "t": 2.48,
+      "utc": "2026-12-08T22:21:45.117601+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-08T21:40:42Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T21:41:12Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T22:21:36Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 1,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-08T22:21:21Z"
+      },
+      "desired": 2,
+      "available": 2,
+      "ready_uids": [
+        "c65e874f-fa81-4091-af5c-fb79ec71a01a",
+        "a57c6515-1517-46a1-bcf3-2caa33e9526a"
+      ],
+      "pods": [
+        {
+          "name": "get-products-6565b68b7d-9q4st",
+          "uid": "c65e874f-fa81-4091-af5c-fb79ec71a01a",
+          "node": "ip-10-36-1-187.ec2.internal"
+        },
+        {
+          "name": "get-products-6565b68b7d-kj45p",
+          "uid": "a57c6515-1517-46a1-bcf3-2caa33e9526a",
+          "node": "ip-10-36-1-187.ec2.internal"
+        }
+      ],
+      "ok": 0,
+      "failed": 0
+    },
+    {
+      "t": 9.19,
+      "utc": "2026-12-08T22:21:51.821719+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-08T21:40:42Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T21:41:12Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T22:21:36Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 1,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-08T22:21:21Z"
+      },
+      "desired": 2,
+      "available": 1,
+      "ready_uids": [
+        "a57c6515-1517-46a1-bcf3-2caa33e9526a"
+      ],
+      "pods": [
+        {
+          "name": "get-products-6565b68b7d-kj45p",
+          "uid": "a57c6515-1517-46a1-bcf3-2caa33e9526a",
+          "node": "ip-10-36-1-187.ec2.internal"
+        }
+      ],
+      "ok": 25,
+      "failed": 0
+    },
+    {
+      "t": 13.65,
+      "utc": "2026-12-08T22:21:56.283873+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-08T21:40:42Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T21:41:12Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T22:21:51Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 1,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-08T22:21:21Z"
+      },
+      "desired": 2,
+      "available": 1,
+      "ready_uids": [
+        "a57c6515-1517-46a1-bcf3-2caa33e9526a"
+      ],
+      "pods": [
+        {
+          "name": "get-products-6565b68b7d-kj45p",
+          "uid": "a57c6515-1517-46a1-bcf3-2caa33e9526a",
+          "node": "ip-10-36-1-187.ec2.internal"
+        }
+      ],
+      "ok": 41,
+      "failed": 0
+    },
+    {
+      "t": 18.18,
+      "utc": "2026-12-08T22:22:00.810026+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-08T21:40:42Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T21:41:12Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T22:21:51Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 1,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-08T22:21:21Z"
+      },
+      "desired": 2,
+      "available": 1,
+      "ready_uids": [
+        "a57c6515-1517-46a1-bcf3-2caa33e9526a"
+      ],
+      "pods": [
+        {
+          "name": "get-products-6565b68b7d-kj45p",
+          "uid": "a57c6515-1517-46a1-bcf3-2caa33e9526a",
+          "node": "ip-10-36-1-187.ec2.internal"
+        }
+      ],
+      "ok": 58,
+      "failed": 0
+    },
+    {
+      "t": 22.66,
+      "utc": "2026-12-08T22:22:05.299080+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-08T21:40:42Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T21:41:12Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T22:21:51Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 1,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-08T22:21:21Z"
+      },
+      "desired": 2,
+      "available": 2,
+      "ready_uids": [
+        "a57c6515-1517-46a1-bcf3-2caa33e9526a",
+        "b19e3ad3-2ed1-4348-9871-ac3bc06b0dea"
+      ],
+      "pods": [
+        {
+          "name": "get-products-6565b68b7d-kj45p",
+          "uid": "a57c6515-1517-46a1-bcf3-2caa33e9526a",
+          "node": "ip-10-36-1-187.ec2.internal"
+        },
+        {
+          "name": "get-products-6565b68b7d-rx5bv",
+          "uid": "b19e3ad3-2ed1-4348-9871-ac3bc06b0dea",
+          "node": "ip-10-36-1-31.ec2.internal"
+        }
+      ],
+      "ok": 74,
+      "failed": 0
+    },
+    {
+      "t": 30.27,
+      "utc": "2026-12-08T22:22:12.907655+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-08T21:40:42Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T21:41:12Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-08T22:21:51Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 5,
+                "averageValue": "5m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-08T22:21:21Z"
+      },
+      "desired": 2,
+      "available": 2,
+      "ready_uids": [
+        "a57c6515-1517-46a1-bcf3-2caa33e9526a",
+        "b19e3ad3-2ed1-4348-9871-ac3bc06b0dea"
+      ],
+      "pods": [
+        {
+          "name": "get-products-6565b68b7d-kj45p",
+          "uid": "a57c6515-1517-46a1-bcf3-2caa33e9526a",
+          "node": "ip-10-36-1-187.ec2.internal"
+        },
+        {
+          "name": "get-products-6565b68b7d-rx5bv",
+          "uid": "b19e3ad3-2ed1-4348-9871-ac3bc06b0dea",
+          "node": "ip-10-36-1-31.ec2.internal"
+        }
+      ],
+      "ok": 102,
+      "failed": 0
+    }
+  ],
+  "deleted_pod": {
+    "name": "get-products-6565b68b7d-9q4st",
+    "uid": "c65e874f-fa81-4091-af5c-fb79ec71a01a",
+    "node": "ip-10-36-1-187.ec2.internal"
+  },
+  "delete_t": 5.49,
+  "replacement_uids": [
+    "b19e3ad3-2ed1-4348-9871-ac3bc06b0dea"
+  ],
+  "recovery_seconds": 17.17,
+  "success": true,
+  "http_errors_observed": 0,
+  "elapsed_seconds": 30.27,
+  "requests": {
+    "ok": 102,
+    "failed": 0
+  },
+  "latency_ms": {
+    "mean": 23.81,
+    "p95": 36.99
+  }
+}

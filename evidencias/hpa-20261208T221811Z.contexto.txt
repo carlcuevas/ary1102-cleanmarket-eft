@@ -1,0 +1,34 @@
+Fecha local: 2026-12-08 22:18:11 UTC | Cuenta 925474618693 | Region us-east-1 | Cluster cleanmarket-eks
+Carga: 48 workers concurrentes sobre GET https://a919guhcib.execute-api.us-east-1.amazonaws.com/prod/api/products durante 240 s (enfriamiento 240 s); origen: AWS CloudShell
+Camino: CloudShell -> API Gateway (stage prod, throttling 300/600) -> ALB -> pods get-products -> RDS
+
+HPA                MIN   MAX   OBJETIVO_CPU_%   VENTANA_BAJADA_s
+get-products-hpa   2     5     70               60
+
+DEPLOY         CPU_SOLICITADA   CPU_LIMITE   MEM_SOLICITADA   MEM_LIMITE
+get-products   100m             250m         128Mi            256Mi
+
+Node Group: ["t3.medium",{"minSize":2,"maxSize":4,"desiredSize":2}]
+Nodos antes:
+ip-10-36-1-187.ec2.internal   Ready   <none>   55m   v1.35.9-eks-9adbfea   us-east-1b
+ip-10-36-1-31.ec2.internal    Ready   <none>   55m   v1.35.9-eks-9adbfea   us-east-1a
+
+Uso antes:
+NAME                            CPU(cores)   MEMORY(bytes)   
+get-products-6565b68b7d-9q4st   1m           25Mi            
+get-products-6565b68b7d-blvvk   1m           25Mi            
+NAME                          CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+ip-10-36-1-187.ec2.internal   94m          4%       867Mi           26%         
+ip-10-36-1-31.ec2.internal    76m          3%       862Mi           26%         
+
+Nodos despues:
+ip-10-36-1-187.ec2.internal   Ready   <none>   59m   v1.35.9-eks-9adbfea   us-east-1b
+ip-10-36-1-31.ec2.internal    Ready   <none>   59m   v1.35.9-eks-9adbfea   us-east-1a
+
+Uso despues:
+NAME                            CPU(cores)   MEMORY(bytes)   
+get-products-6565b68b7d-9q4st   1m           21Mi            
+get-products-6565b68b7d-9qtzq   2m           20Mi            
+get-products-6565b68b7d-blvvk   1m           21Mi            
+get-products-6565b68b7d-jndch   2m           20Mi            
+get-products-6565b68b7d-kj45p   1m           20Mi            

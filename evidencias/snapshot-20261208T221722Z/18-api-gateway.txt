@@ -1,0 +1,100 @@
+# 2026-12-08 22:17:58 UTC | bash -c aws apigateway get-resources --rest-api-id a919guhcib --query 'items[].{Ruta:path,Metodos:keys(resourceMethods||`{}`)}' --output table; aws apigateway get-stage --rest-api-id a919guhcib --stage-name prod --query '{Stage:stageName,Throttling:methodSettings}' --output json
+---------------------------
+|      GetResources       |
++-------------------------+
+|          Ruta           |
++-------------------------+
+|  /api                   |
++-------------------------+
+|      GetResources       |
++-------------------------+
+|          Ruta           |
++-------------------------+
+|  /api/products/{id}     |
++-------------------------+
+||        Metodos        ||
+|+-----------------------+|
+||  DELETE               ||
+||  GET                  ||
+||  OPTIONS              ||
+||  PUT                  ||
+|+-----------------------+|
+|      GetResources       |
++-------------------------+
+|          Ruta           |
++-------------------------+
+|  /api/cart              |
++-------------------------+
+||        Metodos        ||
+|+-----------------------+|
+||  GET                  ||
+||  OPTIONS              ||
+||  POST                 ||
+|+-----------------------+|
+|      GetResources       |
++-------------------------+
+|          Ruta           |
++-------------------------+
+|  /api/products          |
++-------------------------+
+||        Metodos        ||
+|+-----------------------+|
+||  GET                  ||
+||  OPTIONS              ||
+||  POST                 ||
+|+-----------------------+|
+|      GetResources       |
++-------------------------+
+|          Ruta           |
++-------------------------+
+|  /                      |
++-------------------------+
+|      GetResources       |
++-------------------------+
+|          Ruta           |
++-------------------------+
+|  /api/orders            |
++-------------------------+
+||        Metodos        ||
+|+-----------------------+|
+||  OPTIONS              ||
+||  POST                 ||
+|+-----------------------+|
+|      GetResources       |
++-------------------------+
+|          Ruta           |
++-------------------------+
+|  /api/orders/{orderId}  |
++-------------------------+
+||        Metodos        ||
+|+-----------------------+|
+||  GET                  ||
+||  OPTIONS              ||
+|+-----------------------+|
+|      GetResources       |
++-------------------------+
+|          Ruta           |
++-------------------------+
+|  /api/cart/{productId}  |
++-------------------------+
+||        Metodos        ||
+|+-----------------------+|
+||  DELETE               ||
+||  OPTIONS              ||
+|+-----------------------+|
+{
+    "Stage": "prod",
+    "Throttling": {
+        "*/*": {
+            "metricsEnabled": true,
+            "dataTraceEnabled": false,
+            "throttlingBurstLimit": 600,
+            "throttlingRateLimit": 300.0,
+            "cachingEnabled": false,
+            "cacheTtlInSeconds": 300,
+            "cacheDataEncrypted": false,
+            "requireAuthorizationForCacheControl": true,
+            "unauthorizedCacheControlHeaderStrategy": "SUCCEED_WITH_RESPONSE_HEADER"
+        }
+    }
+}

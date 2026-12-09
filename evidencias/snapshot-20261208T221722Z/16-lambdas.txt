@@ -1,0 +1,75 @@
+# 2026-12-08 22:17:49 UTC | bash -c for f in cleanmarket-procesar-carrito cleanmarket-crear-orden cleanmarket-procesar-orden; do aws lambda get-function-configuration --function-name $f --query '{Funcion:FunctionName,Runtime:Runtime,Arq:Architectures[0],Memoria:MemorySize,Timeout:Timeout,Rol:Role,VPC:VpcConfig.VpcId,Subredes:VpcConfig.SubnetIds,SG:VpcConfig.SecurityGroupIds,Estado:State,VariablesSinValores:keys(Environment.Variables)}' --output json; aws lambda get-function-concurrency --function-name $f --output json; done; aws lambda get-event-source-mapping --uuid b4dd5aed-f6cb-474a-aa6f-6aa524fe4584 --query '{Trigger:UUID,Cola:EventSourceArn,Lote:BatchSize,MaxConcurrencia:ScalingConfig.MaximumConcurrency,Estado:State}' --output table
+{
+    "Funcion": "cleanmarket-procesar-carrito",
+    "Runtime": "nodejs22.x",
+    "Arq": "arm64",
+    "Memoria": 256,
+    "Timeout": 30,
+    "Rol": "arn:aws:iam::925474618693:role/LabRole",
+    "VPC": null,
+    "Subredes": null,
+    "SG": null,
+    "Estado": "Active",
+    "VariablesSinValores": [
+        "TABLE_NAME"
+    ]
+}
+{
+    "ReservedConcurrentExecutions": 5
+}
+{
+    "Funcion": "cleanmarket-crear-orden",
+    "Runtime": "nodejs22.x",
+    "Arq": "arm64",
+    "Memoria": 256,
+    "Timeout": 30,
+    "Rol": "arn:aws:iam::925474618693:role/LabRole",
+    "VPC": null,
+    "Subredes": null,
+    "SG": null,
+    "Estado": "Active",
+    "VariablesSinValores": [
+        "TABLE_NAME",
+        "QUEUE_URL"
+    ]
+}
+{
+    "ReservedConcurrentExecutions": 5
+}
+{
+    "Funcion": "cleanmarket-procesar-orden",
+    "Runtime": "nodejs22.x",
+    "Arq": "arm64",
+    "Memoria": 256,
+    "Timeout": 60,
+    "Rol": "arn:aws:iam::925474618693:role/LabRole",
+    "VPC": "vpc-0cf7a43201aa7df08",
+    "Subredes": [
+        "subnet-033fb7f308473acad",
+        "subnet-097443a7b529886da"
+    ],
+    "SG": [
+        "sg-0f5b03d4df591cb17"
+    ],
+    "Estado": "Active",
+    "VariablesSinValores": [
+        "TABLE_NAME",
+        "DB_PASS",
+        "DB_PORT",
+        "DB_USER",
+        "DB_NAME",
+        "DB_HOST"
+    ]
+}
+{
+    "ReservedConcurrentExecutions": 5
+}
+-------------------------------------------------------------------------------
+|                            GetEventSourceMapping                            |
++-----------------+-----------------------------------------------------------+
+|  Cola           |  arn:aws:sqs:us-east-1:925474618693:cleanmarket-ordenes   |
+|  Estado         |  Enabled                                                  |
+|  Lote           |  1                                                        |
+|  MaxConcurrencia|  2                                                        |
+|  Trigger        |  b4dd5aed-f6cb-474a-aa6f-6aa524fe4584                     |
++-----------------+-----------------------------------------------------------+

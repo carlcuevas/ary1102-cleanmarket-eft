@@ -1,0 +1,52 @@
+# 2026-12-08 22:17:34 UTC | bash -c kubectl -n cleanmarket get deploy,rs,pods,svc,hpa,ingress -o wide; echo; kubectl -n cleanmarket top pods 2>/dev/null; echo; kubectl top nodes 2>/dev/null
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS       IMAGES                                                                           SELECTOR
+deployment.apps/create-product   2/2     2            2           37m   create-product   925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-create-product:latest   app=create-product
+deployment.apps/delete-product   2/2     2            2           37m   delete-product   925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-delete-product:latest   app=delete-product
+deployment.apps/get-products     2/2     2            2           37m   get-products     925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-get-products:latest     app=get-products
+deployment.apps/update-product   2/2     2            2           37m   update-product   925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-update-product:latest   app=update-product
+
+NAME                                        DESIRED   CURRENT   READY   AGE   CONTAINERS       IMAGES                                                                           SELECTOR
+replicaset.apps/create-product-7f48795968   2         2         2       37m   create-product   925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-create-product:latest   app=create-product,pod-template-hash=7f48795968
+replicaset.apps/delete-product-595bbdbb54   2         2         2       37m   delete-product   925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-delete-product:latest   app=delete-product,pod-template-hash=595bbdbb54
+replicaset.apps/get-products-6565b68b7d     2         2         2       37m   get-products     925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-get-products:latest     app=get-products,pod-template-hash=6565b68b7d
+replicaset.apps/update-product-8f59cc566    2         2         2       37m   update-product   925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-update-product:latest   app=update-product,pod-template-hash=8f59cc566
+
+NAME                                  READY   STATUS      RESTARTS   AGE   IP            NODE                          NOMINATED NODE   READINESS GATES
+pod/create-product-7f48795968-dhssk   1/1     Running     0          37m   10.36.1.197   ip-10-36-1-187.ec2.internal   <none>           <none>
+pod/create-product-7f48795968-dnzq8   1/1     Running     0          37m   10.36.1.48    ip-10-36-1-31.ec2.internal    <none>           <none>
+pod/delete-product-595bbdbb54-kzdtx   1/1     Running     0          37m   10.36.1.156   ip-10-36-1-187.ec2.internal   <none>           <none>
+pod/delete-product-595bbdbb54-ql78r   1/1     Running     0          37m   10.36.1.25    ip-10-36-1-31.ec2.internal    <none>           <none>
+pod/get-products-6565b68b7d-9q4st     1/1     Running     0          37m   10.36.1.245   ip-10-36-1-187.ec2.internal   <none>           <none>
+pod/get-products-6565b68b7d-blvvk     1/1     Running     0          37m   10.36.1.46    ip-10-36-1-31.ec2.internal    <none>           <none>
+pod/init-db-xvkl4                     0/1     Completed   0          39m   10.36.1.48    ip-10-36-1-31.ec2.internal    <none>           <none>
+pod/update-product-8f59cc566-kch9g    1/1     Running     0          37m   10.36.1.226   ip-10-36-1-187.ec2.internal   <none>           <none>
+pod/update-product-8f59cc566-tqnzn    1/1     Running     0          37m   10.36.1.83    ip-10-36-1-31.ec2.internal    <none>           <none>
+
+NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/create-product   ClusterIP   172.20.165.21    <none>        3002/TCP   37m   app=create-product
+service/delete-product   ClusterIP   172.20.142.250   <none>        3004/TCP   37m   app=delete-product
+service/get-products     ClusterIP   172.20.97.160    <none>        3001/TCP   37m   app=get-products
+service/update-product   ClusterIP   172.20.32.136    <none>        3003/TCP   37m   app=update-product
+
+NAME                                                     REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/create-product-hpa   Deployment/create-product   cpu: 1%/70%   2         5         2          37m
+horizontalpodautoscaler.autoscaling/delete-product-hpa   Deployment/delete-product   cpu: 1%/70%   2         5         2          37m
+horizontalpodautoscaler.autoscaling/get-products-hpa     Deployment/get-products     cpu: 1%/70%   2         5         2          37m
+horizontalpodautoscaler.autoscaling/update-product-hpa   Deployment/update-product   cpu: 1%/70%   2         5         2          37m
+
+NAME                                            CLASS   HOSTS   ADDRESS                                                 PORTS   AGE
+ingress.networking.k8s.io/cleanmarket-ingress   alb     *       cleanmarket-alb-634222063.us-east-1.elb.amazonaws.com   80      37m
+
+NAME                              CPU(cores)   MEMORY(bytes)   
+create-product-7f48795968-dhssk   1m           24Mi            
+create-product-7f48795968-dnzq8   1m           25Mi            
+delete-product-595bbdbb54-kzdtx   1m           25Mi            
+delete-product-595bbdbb54-ql78r   1m           25Mi            
+get-products-6565b68b7d-9q4st     1m           25Mi            
+get-products-6565b68b7d-blvvk     1m           25Mi            
+update-product-8f59cc566-kch9g    1m           25Mi            
+update-product-8f59cc566-tqnzn    1m           25Mi            
+
+NAME                          CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+ip-10-36-1-187.ec2.internal   94m          4%       882Mi           26%         
+ip-10-36-1-31.ec2.internal    81m          4%       871Mi           26%         

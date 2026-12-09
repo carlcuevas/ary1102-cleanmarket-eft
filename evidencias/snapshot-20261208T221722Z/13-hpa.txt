@@ -1,0 +1,6 @@
+# 2026-12-08 22:17:38 UTC | kubectl -n cleanmarket get hpa -o custom-columns=HPA:.metadata.name,MIN:.spec.minReplicas,MAX:.spec.maxReplicas,OBJETIVO_CPU:.spec.metrics[0].resource.target.averageUtilization,CPU_ACTUAL:.status.currentMetrics[0].resource.current.averageUtilization,ACTUALES:.status.currentReplicas,DESEADAS:.status.desiredReplicas
+HPA                  MIN   MAX   OBJETIVO_CPU   CPU_ACTUAL   ACTUALES   DESEADAS
+create-product-hpa   2     5     70             1            2          2
+delete-product-hpa   2     5     70             1            2          2
+get-products-hpa     2     5     70             1            2          2
+update-product-hpa   2     5     70             1            2          2

@@ -1,0 +1,6 @@
+# 2026-12-08 22:17:37 UTC | kubectl -n cleanmarket get deploy -o custom-columns=DEPLOY:.metadata.name,REPLICAS:.spec.replicas,IMAGEN:.spec.template.spec.containers[0].image,CPU_REQ:.spec.template.spec.containers[0].resources.requests.cpu,CPU_LIM:.spec.template.spec.containers[0].resources.limits.cpu,MEM_REQ:.spec.template.spec.containers[0].resources.requests.memory,MEM_LIM:.spec.template.spec.containers[0].resources.limits.memory
+DEPLOY           REPLICAS   IMAGEN                                                                           CPU_REQ   CPU_LIM   MEM_REQ   MEM_LIM
+create-product   2          925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-create-product:latest   100m      250m      128Mi     256Mi
+delete-product   2          925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-delete-product:latest   100m      250m      128Mi     256Mi
+get-products     2          925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-get-products:latest     100m      250m      128Mi     256Mi
+update-product   2          925474618693.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-update-product:latest   100m      250m      128Mi     256Mi

@@ -1,0 +1,16 @@
+# 2026-12-08 22:17:33 UTC | aws eks describe-nodegroup --cluster-name cleanmarket-eks --nodegroup-name cleanmarket-ng --query nodegroup.{Nombre:nodegroupName,Tipo:instanceTypes[0],AMI:amiType,Escalado:scalingConfig,Subredes:subnets,Estado:status} --output json
+{
+    "Nombre": "cleanmarket-ng",
+    "Tipo": "t3.medium",
+    "AMI": "AL2023_x86_64_STANDARD",
+    "Escalado": {
+        "minSize": 2,
+        "maxSize": 4,
+        "desiredSize": 2
+    },
+    "Subredes": [
+        "subnet-033fb7f308473acad",
+        "subnet-097443a7b529886da"
+    ],
+    "Estado": "ACTIVE"
+}

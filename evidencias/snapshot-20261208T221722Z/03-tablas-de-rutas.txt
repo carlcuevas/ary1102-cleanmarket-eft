@@ -1,0 +1,64 @@
+# 2026-12-08 22:17:24 UTC | aws ec2 describe-route-tables --filters Name=vpc-id,Values=vpc-0cf7a43201aa7df08 --query RouteTables[].{Nombre:Tags[?Key==`Name`]|[0].Value,Rutas:Routes[].[DestinationCidrBlock||DestinationPrefixListId,GatewayId||NatGatewayId],Subredes:Associations[].SubnetId} --output json
+[
+    {
+        "Nombre": null,
+        "Rutas": [
+            [
+                "10.36.0.0/22",
+                "local"
+            ]
+        ],
+        "Subredes": []
+    },
+    {
+        "Nombre": "cleanmarket-rt-app",
+        "Rutas": [
+            [
+                "10.36.0.0/22",
+                "local"
+            ],
+            [
+                "0.0.0.0/0",
+                "nat-0a79efdc24a00275d"
+            ],
+            [
+                "pl-02cd2c6b",
+                "vpce-091053184f5d69ce9"
+            ]
+        ],
+        "Subredes": [
+            "subnet-033fb7f308473acad",
+            "subnet-097443a7b529886da"
+        ]
+    },
+    {
+        "Nombre": "cleanmarket-rt-public",
+        "Rutas": [
+            [
+                "10.36.0.0/22",
+                "local"
+            ],
+            [
+                "0.0.0.0/0",
+                "igw-0d6b372c695a9e0ae"
+            ]
+        ],
+        "Subredes": [
+            "subnet-06435a811127bd291",
+            "subnet-031638107d69f3553"
+        ]
+    },
+    {
+        "Nombre": "cleanmarket-rt-data",
+        "Rutas": [
+            [
+                "10.36.0.0/22",
+                "local"
+            ]
+        ],
+        "Subredes": [
+            "subnet-0f22748a6b9fc3943",
+            "subnet-0136bc61a027b87c9"
+        ]
+    }
+]

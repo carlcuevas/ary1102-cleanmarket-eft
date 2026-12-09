@@ -1,0 +1,19 @@
+# 2026-12-08 22:18:03 UTC | bash -c aws cloudwatch describe-alarms --alarm-name-prefix cleanmarket- --query 'MetricAlarms[].[AlarmName,StateValue,MetricName||`metric-math`,Threshold]' --output table; aws eks describe-addon --cluster-name cleanmarket-eks --addon-name amazon-cloudwatch-observability --query 'addon.{Addon:addonName,Version:addonVersion,Estado:status}' --output table
+-------------------------------------------------------------------------------------------------
+|                                        DescribeAlarms                                         |
++-----------------------------------------+-----+--------------------------------------+--------+
+|  cleanmarket-alb-unhealthy              |  OK |  UnHealthyHostCount                  |  1.0   |
+|  cleanmarket-apigw-5xx                  |  OK |  5XXError                            |  3.0   |
+|  cleanmarket-dlq-no-vacia               |  OK |  ApproximateNumberOfMessagesVisible  |  1.0   |
+|  cleanmarket-hpa-get-products-al-maximo |  OK |  service_number_of_running_pods      |  5.0   |
+|  cleanmarket-lambda-errores             |  OK |  metric-math                         |  1.0   |
+|  cleanmarket-ordenes-atrasadas          |  OK |  ApproximateAgeOfOldestMessage       |  300.0 |
+|  cleanmarket-rds-cpu                    |  OK |  CPUUtilization                      |  80.0  |
++-----------------------------------------+-----+--------------------------------------+--------+
+--------------------------------------------------------------------
+|                           DescribeAddon                          |
++----------------------------------+---------+---------------------+
+|               Addon              | Estado  |       Version       |
++----------------------------------+---------+---------------------+
+|  amazon-cloudwatch-observability |  ACTIVE |  v8.0.1-eksbuild.1  |
++----------------------------------+---------+---------------------+

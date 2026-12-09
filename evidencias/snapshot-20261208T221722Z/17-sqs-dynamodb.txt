@@ -1,0 +1,38 @@
+# 2026-12-08 22:17:55 UTC | bash -c aws sqs get-queue-attributes --queue-url https://sqs.us-east-1.amazonaws.com/925474618693/cleanmarket-ordenes --attribute-names VisibilityTimeout MessageRetentionPeriod RedrivePolicy SqsManagedSseEnabled ApproximateNumberOfMessages --output json; aws sqs get-queue-attributes --queue-url https://sqs.us-east-1.amazonaws.com/925474618693/cleanmarket-ordenes-dlq --attribute-names ApproximateNumberOfMessages MessageRetentionPeriod --output json; aws dynamodb describe-table --table-name cleanmarket-carrito --query 'Table.{Tabla:TableName,Claves:KeySchema,Modo:BillingModeSummary.BillingMode,Items:ItemCount,Estado:TableStatus}' --output json; aws dynamodb describe-time-to-live --table-name cleanmarket-carrito --output json
+{
+    "Attributes": {
+        "VisibilityTimeout": "360",
+        "MessageRetentionPeriod": "345600",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:925474618693:cleanmarket-ordenes-dlq\",\"maxReceiveCount\":3}",
+        "SqsManagedSseEnabled": "true",
+        "ApproximateNumberOfMessages": "0"
+    }
+}
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "MessageRetentionPeriod": "1209600"
+    }
+}
+{
+    "Tabla": "cleanmarket-carrito",
+    "Claves": [
+        {
+            "AttributeName": "userId",
+            "KeyType": "HASH"
+        },
+        {
+            "AttributeName": "productId",
+            "KeyType": "RANGE"
+        }
+    ],
+    "Modo": "PAY_PER_REQUEST",
+    "Items": 0,
+    "Estado": "ACTIVE"
+}
+{
+    "TimeToLiveDescription": {
+        "TimeToLiveStatus": "ENABLED",
+        "AttributeName": "expiresAt"
+    }
+}

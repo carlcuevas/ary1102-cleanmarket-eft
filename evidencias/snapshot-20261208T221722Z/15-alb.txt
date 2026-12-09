@@ -1,0 +1,127 @@
+# 2026-12-08 22:17:42 UTC | bash -c aws elbv2 describe-load-balancers --names cleanmarket-alb --query 'LoadBalancers[0].{ALB:LoadBalancerName,DNS:DNSName,Esquema:Scheme,AZ:AvailabilityZones[].ZoneName,Subredes:AvailabilityZones[].SubnetId,SG:SecurityGroups}' --output json; LB=$(aws elbv2 describe-load-balancers --names cleanmarket-alb --query 'LoadBalancers[0].LoadBalancerArn' --output text); L=$(aws elbv2 describe-listeners --load-balancer-arn $LB --query 'Listeners[0].ListenerArn' --output text); aws elbv2 describe-rules --listener-arn $L --query 'Rules[].{Prioridad:Priority,Condiciones:Conditions[].[Field,Values||HttpRequestMethodConfig.Values||PathPatternConfig.Values]}' --output json; for tg in $(aws elbv2 describe-target-groups --load-balancer-arn $LB --query 'TargetGroups[].TargetGroupArn' --output text); do aws elbv2 describe-target-health --target-group-arn $tg --query 'TargetHealthDescriptions[].{IP:Target.Id,Puerto:Target.Port,AZ:Target.AvailabilityZone,Estado:TargetHealth.State}' --output table; done
+{
+    "ALB": "cleanmarket-alb",
+    "DNS": "cleanmarket-alb-634222063.us-east-1.elb.amazonaws.com",
+    "Esquema": "internet-facing",
+    "AZ": [
+        "us-east-1b",
+        "us-east-1a"
+    ],
+    "Subredes": [
+        "subnet-031638107d69f3553",
+        "subnet-06435a811127bd291"
+    ],
+    "SG": [
+        "sg-0d59553c25ee9e43c"
+    ]
+}
+[
+    {
+        "Prioridad": "1",
+        "Condiciones": [
+            [
+                "http-request-method",
+                [
+                    "GET"
+                ]
+            ],
+            [
+                "path-pattern",
+                [
+                    "/api/products",
+                    "/api/products/*"
+                ]
+            ]
+        ]
+    },
+    {
+        "Prioridad": "2",
+        "Condiciones": [
+            [
+                "http-request-method",
+                [
+                    "POST"
+                ]
+            ],
+            [
+                "path-pattern",
+                [
+                    "/api/products",
+                    "/api/products/*"
+                ]
+            ]
+        ]
+    },
+    {
+        "Prioridad": "3",
+        "Condiciones": [
+            [
+                "path-pattern",
+                [
+                    "/api/products",
+                    "/api/products/*"
+                ]
+            ],
+            [
+                "http-request-method",
+                [
+                    "PUT"
+                ]
+            ]
+        ]
+    },
+    {
+        "Prioridad": "4",
+        "Condiciones": [
+            [
+                "http-request-method",
+                [
+                    "DELETE"
+                ]
+            ],
+            [
+                "path-pattern",
+                [
+                    "/api/products",
+                    "/api/products/*"
+                ]
+            ]
+        ]
+    },
+    {
+        "Prioridad": "default",
+        "Condiciones": []
+    }
+]
+----------------------------------------------------
+|               DescribeTargetHealth               |
++-------------+----------+---------------+---------+
+|     AZ      | Estado   |      IP       | Puerto  |
++-------------+----------+---------------+---------+
+|  us-east-1a |  healthy |  10.36.1.48   |  3002   |
+|  us-east-1b |  healthy |  10.36.1.197  |  3002   |
++-------------+----------+---------------+---------+
+----------------------------------------------------
+|               DescribeTargetHealth               |
++-------------+----------+---------------+---------+
+|     AZ      | Estado   |      IP       | Puerto  |
++-------------+----------+---------------+---------+
+|  us-east-1b |  healthy |  10.36.1.156  |  3004   |
+|  us-east-1a |  healthy |  10.36.1.25   |  3004   |
++-------------+----------+---------------+---------+
+----------------------------------------------------
+|               DescribeTargetHealth               |
++-------------+----------+---------------+---------+
+|     AZ      | Estado   |      IP       | Puerto  |
++-------------+----------+---------------+---------+
+|  us-east-1b |  healthy |  10.36.1.245  |  3001   |
+|  us-east-1a |  healthy |  10.36.1.46   |  3001   |
++-------------+----------+---------------+---------+
+----------------------------------------------------
+|               DescribeTargetHealth               |
++-------------+----------+---------------+---------+
+|     AZ      | Estado   |      IP       | Puerto  |
++-------------+----------+---------------+---------+
+|  us-east-1b |  healthy |  10.36.1.226  |  3003   |
+|  us-east-1a |  healthy |  10.36.1.83   |  3003   |
++-------------+----------+---------------+---------+

@@ -1,0 +1,31 @@
+# Job que corre DENTRO de la VPC (capa APP): la RDS es privada y solo acepta 3306 desde SG-EKS y SG-Lambda.
+# Carga app/sql/init.sql UNA vez (si la tabla productos ya tiene datos, no repite los INSERT) y crea el usuario de la app sin DROP/ALTER.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: init-db
+  namespace: ${NAMESPACE}
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: mysql
+        image: public.ecr.aws/docker/library/mysql:8.0
+        envFrom:
+        - secretRef: { name: db-bootstrap }
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          set -e
+          export MYSQL_PWD="$ADMIN_PASS"
+          N=$(mysql -h "$DB_HOST" -u "$ADMIN_USER" -N -e "SELECT COUNT(*) FROM ${DB_NAME}.productos" 2>/dev/null || echo 0)
+          if [ "$N" -gt 0 ]; then echo "productos ya tiene $N filas: no se repite init.sql"; else echo "-> init.sql"; mysql -h "$DB_HOST" -u "$ADMIN_USER" < /sql/init.sql; fi
+          mysql -h "$DB_HOST" -u "$ADMIN_USER" -e "CREATE USER IF NOT EXISTS '${APP_USER}'@'%' IDENTIFIED BY '${APP_PASS}'; ALTER USER '${APP_USER}'@'%' IDENTIFIED BY '${APP_PASS}'; GRANT SELECT,INSERT,UPDATE,DELETE ON \`${DB_NAME}\`.* TO '${APP_USER}'@'%'; FLUSH PRIVILEGES;"
+          mysql -h "$DB_HOST" -u "$ADMIN_USER" -e "SELECT COUNT(*) AS productos FROM ${DB_NAME}.productos; SHOW TABLES FROM ${DB_NAME}; SHOW INDEX FROM ${DB_NAME}.ordenes WHERE Key_name='order_id';"
+        volumeMounts:
+        - { name: sql, mountPath: /sql }
+      volumes:
+      - name: sql
+        configMap: { name: cleanmarket-init-sql }
