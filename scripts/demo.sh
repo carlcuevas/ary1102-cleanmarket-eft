@@ -25,6 +25,7 @@ eks)
   h "Nodos por AZ"; kubectl get nodes -L topology.kubernetes.io/zone,node.kubernetes.io/instance-type
   h "Pods por nodo"; kubectl -n "$NAMESPACE" get pods -o custom-columns='POD:.metadata.name,NODO:.spec.nodeName,LISTO:.status.conditions[?(@.type=="Ready")].status,IP:.status.podIP'
   h "HPA"; kubectl -n "$NAMESPACE" get hpa
+  h "Services e Ingress (manifiestos aplicados)"; kubectl -n "$NAMESPACE" get svc,ingress -o wide
   h "Imagenes en uso"; kubectl -n "$NAMESPACE" get deploy -o custom-columns='DEPLOY:.metadata.name,LISTOS:.status.readyReplicas,IMAGEN:.spec.template.spec.containers[0].image' ;;
 serverless)
   h "Lambdas"; for f in "$FN_CART" "$FN_ORDER" "$FN_PROCESS"; do aws lambda get-function-configuration --function-name "$f" --query '[FunctionName,Runtime,Architectures[0],Timeout,VpcConfig.VpcId||`sin VPC`]' --output text; echo "   reservada: $(aws lambda get-function-concurrency --function-name "$f" --query ReservedConcurrentExecutions --output text)"; done
