@@ -5,6 +5,7 @@
 #   ./up.sh verify     Solo la verificacion end-to-end (deja registro fechado en evidencias/).
 #   ./up.sh status     Nodos, pods, HPA, targets y trigger SQS.
 #   ./up.sh pause      Baja los nodos a 0 para ahorrar presupuesto.
+#   ./up.sh destroy    Elimina todos los recursos de CleanMarket (orden inverso, retomable).
 #   ./up.sh evidence   Corre las 3 pruebas de la pauta (HPA, recuperacion de pod, idempotencia) y el snapshot de red/seguridad.
 # Variables opcionales: ALARM_EMAIL=correo@dominio.cl  FORCE=1 (repite pasos)  DRY_RUN=1 (solo lista los pasos)
 set -uo pipefail
@@ -79,5 +80,6 @@ case "${1:-full}" in
   pause)   bash scripts/nodes.sh pause ;;
   status)  status ;;
   evidence) evidence ;;
-  *) sed -n '2,10p' "$0"; exit 1 ;;
+  destroy) bash scripts/99-destroy.sh ;;
+  *) sed -n '2,11p' "$0"; exit 1 ;;
 esac

@@ -72,6 +72,7 @@ ALARM_EMAIL=tu@correo.cl ./up.sh          # 00 → 12 y verify (60-75 min la pri
 | `./up.sh evidence` | Snapshot de red y seguridad, E2E, HPA, recuperación de pod, idempotencia y resumen |
 | `./up.sh pause` / `resume` | Apaga los nodos / reanuda una sesión (RDS, nodos, trigger) y verifica |
 | `./up.sh status` | Nodos, pods, HPA y trigger SQS |
+| `./up.sh destroy` | Elimina todos los recursos en orden inverso (pide escribir BORRAR; 25-40 min, retomable) |
 | `bash scripts/demo.sh red\|seguridad\|eks\|serverless\|orden` | Vistas cortas para la defensa |
 
 Guías: [Runbook del laboratorio y capturas](docs/RUNBOOK.md) · [Guía de defensa](docs/DEFENSA.md) · [Matriz de tráfico y puntos únicos de falla](docs/MATRIZ-TRAFICO.md)
@@ -104,7 +105,7 @@ Las capturas de consola están en `evidencias/capturas/` y el informe técnico e
 ```text
 app/          microservicios/ (4, Node 22) · lambda/ (3, Node 22) · frontend/ · sql/init.sql   ← código del paquete EFT v3
 k8s/          Job de carga SQL · plantilla Deployment+Service+HPA · Ingress ALB por método
-scripts/      00 → 12 (infraestructura como código con AWS CLI, kubectl y Helm) · verify · demo · nodes · evidence/
+scripts/      00 → 12 (infraestructura como código con AWS CLI, kubectl y Helm) · 99-destroy · verify · demo · nodes · evidence/
 tests/        e2e.py · architecture.py (carga/recuperación) · idempotency.py · flows.test.cjs
 docs/         diagrama TO-BE · runbook · guía de defensa · matriz de tráfico · informe/
 evidencias/   registros fechados generados en el laboratorio · capturas/ de consola y terminal

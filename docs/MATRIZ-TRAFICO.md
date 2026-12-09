@@ -1,4 +1,4 @@
-# Matriz de tráfico y segmentación — CleanMarket EFT
+# Matriz de tráfico y segmentación: CleanMarket EFT
 
 Diseño de red: VPC `10.36.0.0/22` en `us-east-1a` y `us-east-1b`, con 6 subredes `/25` de 128 direcciones (123 utilizables).
 

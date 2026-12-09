@@ -1,4 +1,4 @@
-# Runbook del laboratorio — CleanMarket EFT (ARY1102)
+# Runbook del laboratorio: CleanMarket EFT (ARY1102)
 
 Orden de trabajo en AWS Academy Learner Lab, de principio a fin. Todo se ejecuta desde **AWS CloudShell** (`us-east-1`). Cada bloque indica el tiempo aproximado y qué evidencia deja.
 
